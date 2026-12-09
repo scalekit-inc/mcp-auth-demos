@@ -43,6 +43,6 @@ This repository is licensed under the MIT License. See [LICENSE](./LICENSE) for 
 
 ## Learn More
 
-- [Scalekit Documentation](https://docs.scalekit.com/guides/mcp/overview/)
+- [Scalekit Documentation](https://docs.scalekit.com/authenticate/mcp/intro-to-mcp-auth/)
 - [Scalekit BYOA Docs](https://docs.scalekit.com/mcp/auth-methods/custom-auth/)
 - [Model Context Protocol (MCP)](https://modelcontextprotocol.org/)

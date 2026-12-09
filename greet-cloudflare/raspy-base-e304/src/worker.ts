@@ -7,9 +7,9 @@ type Env = {
   PROTECTED_RESOURCE_METADATA?: string;
   EXPECTED_AUDIENCE?: string;
 
-  SK_ENV_URL?: string;
-  SK_CLIENT_ID?: string;
-  SK_CLIENT_SECRET?: string;
+  SCALEKIT_ENVIRONMENT_URL?: string;
+  SCALEKIT_CLIENT_ID?: string;
+  SCALEKIT_CLIENT_SECRET?: string;
 };
 
 const TOOLS = {
@@ -31,15 +31,15 @@ server.tool(
   async ({ name }) => ({ content: [{ type: "text", text: `Hi ${name}` }] })
 );
 
-// ---- ScaleKit client (reused per isolate)
+// ---- Scalekit client (reused per isolate)
 let scalekitClient: Scalekit | null = null;
 
 function getScalekit(env: Env): Scalekit {
   if (!scalekitClient) {
-    if (!env.SK_ENV_URL || !env.SK_CLIENT_ID || !env.SK_CLIENT_SECRET) {
-      throw new Error("Missing ScaleKit env vars: SK_ENV_URL / SK_CLIENT_ID / SK_CLIENT_SECRET");
+    if (!env.SCALEKIT_ENVIRONMENT_URL || !env.SCALEKIT_CLIENT_ID || !env.SCALEKIT_CLIENT_SECRET) {
+      throw new Error("Missing Scalekit env vars: SCALEKIT_ENVIRONMENT_URL / SCALEKIT_CLIENT_ID / SCALEKIT_CLIENT_SECRET");
     }
-    scalekitClient = new Scalekit(env.SK_ENV_URL, env.SK_CLIENT_ID, env.SK_CLIENT_SECRET);
+    scalekitClient = new Scalekit(env.SCALEKIT_ENVIRONMENT_URL, env.SCALEKIT_CLIENT_ID, env.SCALEKIT_CLIENT_SECRET);
   }
   return scalekitClient;
 }

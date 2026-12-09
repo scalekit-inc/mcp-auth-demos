@@ -1,7 +1,7 @@
 """
-ScaleKit Authentication Middleware
+Scalekit Authentication Middleware
 
-This module implements OAuth 2.1 authentication middleware using ScaleKit SDK.
+This module implements OAuth 2.1 authentication middleware using Scalekit SDK.
 It validates Bearer tokens for all MCP requests and ensures proper authorization
 according to the OAuth 2.1 specification.
 """
@@ -19,28 +19,28 @@ WWW_HEADER = {
     "WWW-Authenticate": f'Bearer realm="OAuth", resource_metadata="http://localhost:{config.PORT}/.well-known/oauth-protected-resource"'
 }
 
-# Initialize ScaleKit client for token validation
+# Initialize Scalekit client for token validation
 try:
     scalekit_client = ScalekitClient(
-        env_url=config.SK_ENV_URL,
-        client_id=config.SK_CLIENT_ID,
-        client_secret=config.SK_CLIENT_SECRET
+        env_url=config.SCALEKIT_ENVIRONMENT_URL,
+        client_id=config.SCALEKIT_CLIENT_ID,
+        client_secret=config.SCALEKIT_CLIENT_SECRET
     )
     SCALEKIT_AVAILABLE = True
-    logger.info("ScaleKit client initialized successfully")
+    logger.info("Scalekit client initialized successfully")
 except Exception as e:
-    logger.warning(f"ScaleKit SDK not available: {e}")
+    logger.warning(f"Scalekit SDK not available: {e}")
     scalekit_client = None
     SCALEKIT_AVAILABLE = False
 
 async def auth_middleware(request: Request, call_next):
     """
-    Authentication middleware for MCP requests following ScaleKit OAuth 2.1 specification.
+    Authentication middleware for MCP requests following Scalekit OAuth 2.1 specification.
     
     This middleware:
     1. Allows public access to well-known endpoints and health checks
     2. Extracts Bearer tokens from Authorization headers
-    3. Validates tokens using ScaleKit SDK
+    3. Validates tokens using Scalekit SDK
     4. Returns proper OAuth 2.1 error responses on failure
     """
     try:
@@ -71,7 +71,7 @@ async def auth_middleware(request: Request, call_next):
         logger.info(f"Token extracted, length: {len(token)}")
         
         if not SCALEKIT_AVAILABLE:
-            logger.error("ScaleKit SDK not available for token validation")
+            logger.error("Scalekit SDK not available for token validation")
             return Response(
                 content='{"error": "Authentication service unavailable"}',
                 media_type="application/json",
@@ -80,11 +80,11 @@ async def auth_middleware(request: Request, call_next):
             )
         
         try:
-            # Token validation with ScaleKit
-            logger.info("Validating token with ScaleKit...")
+            # Token validation with Scalekit
+            logger.info("Validating token with Scalekit...")
 
             options = TokenValidationOptions(
-                issuer=config.SK_ENV_URL,
+                issuer=config.SCALEKIT_ENVIRONMENT_URL,
                 audience=[config.EXPECTED_AUDIENCE]
             )
 

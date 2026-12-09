@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@scalekit-sdk/node": "^2.11.0",
+    "@scalekit-sdk/node": "^2.24.0",
     "zod": "^3.25.57"
   },
   "devDependencies": {
