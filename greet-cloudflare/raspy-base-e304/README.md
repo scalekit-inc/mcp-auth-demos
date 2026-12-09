@@ -27,9 +27,9 @@ This example Greet MCP server demonstrates how an MCP server protected by Scalek
 `npm install -g wrangler`
 `wrangler login`
 3. Pull existing worker from the  cloudflare `wrangler init greeting-mcp-server --from-dash raspy-base-e304`, where `raspy-base-e304` is the worker name. Change it to match your generated worker name.
-4. Update wrangler.jsonc file with your Worker Name, PROTECTED_RESOURCE_METADATA, EXPECTED_AUDIENCE, SK_ENV_URL, SK_CLIENT_ID
+4. Update wrangler.jsonc file with your Worker Name, PROTECTED_RESOURCE_METADATA, EXPECTED_AUDIENCE, SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID
 5. Install dependencies: `npm install`
-6. Put the secret using wrangler. `wrangler secret put SK_CLIENT_SECRET`
+6. Put the secret using wrangler. `wrangler secret put SCALEKIT_CLIENT_SECRET`
 
 ## Test in local
 1. For local testing you can set the secret in your terminal's environment variable.
