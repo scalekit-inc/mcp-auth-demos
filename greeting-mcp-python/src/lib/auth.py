@@ -3,7 +3,7 @@ OAuth 2.1 Protected Resource Metadata Handler
 
 This module implements the OAuth 2.1 protected resource metadata endpoint
 (/.well-known/oauth-protected-resource) that provides OAuth client discovery
-information for ScaleKit authentication.
+information for Scalekit authentication.
 """
 
 import json
@@ -22,7 +22,7 @@ async def oauth_protected_resource_handler() -> Response:
     - Supported scopes
     
     Returns either custom metadata from environment variables or default
-    metadata structure following ScaleKit OAuth 2.1 specification.
+    metadata structure following Scalekit OAuth 2.1 specification.
     """
     try:
         logger.info("OAuth protected resource metadata requested")

@@ -30,8 +30,8 @@ Open `.env` and fill in your values:
 
 ```
 PORT=3001
-SK_ENV_URL=https://your-env.scalekit.dev
-SK_CLIENT_ID=your_scalekit_client_id
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.dev
+SCALEKIT_CLIENT_ID=your_scalekit_client_id
 MCP_SERVER_ID=http://localhost:3001
 PROTECTED_RESOURCE_METADATA={"authorization_servers":["..."],...}
 ```

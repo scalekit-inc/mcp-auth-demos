@@ -22,9 +22,9 @@ A secure Model Context Protocol (MCP) server for greeting users. This project de
 - Add the following variables:
 	```env
 	PORT=3002 # (Optional) Port to run the server on. Defaults to 3002 if not set.
-	SK_ENV_URL=your_environment_url
-	SK_CLIENT_ID=your_client_id
-	SK_CLIENT_SECRET=your_client_secret
+	SCALEKIT_ENVIRONMENT_URL=your_environment_url
+	SCALEKIT_CLIENT_ID=your_client_id
+	SCALEKIT_CLIENT_SECRET=your_client_secret
 	# Add MCP_SERVER_ID and PROTECTED_RESOURCE_METADATA in later steps
 	# Add EXPECTED_AUDIENCE in later steps
 	```
@@ -112,4 +112,4 @@ See [LICENSE](./LICENSE).
 
 ---
 
-For more information, visit [Scalekit Documentation](https://docs.scalekit.com/guides/mcp/overview/) or contact your workspace admin.
+For more information, visit [Scalekit Documentation](https://docs.scalekit.com/authenticate/mcp/intro-to-mcp-auth/) or contact your workspace admin.
