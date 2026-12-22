@@ -2,7 +2,7 @@
 Configuration management for the Python MCP Server.
 
 This module handles all environment variables and server configuration,
-including ScaleKit authentication settings and MCP server parameters.
+including Scalekit authentication settings and MCP server parameters.
 """
 
 import os
@@ -22,10 +22,10 @@ class Config:
     PORT = int(os.getenv("PORT", 3003))  # Default port for MCP server
     LOG_LEVEL = os.getenv("LOG_LEVEL", "info")  # Logging level (debug, info, warning, error)
     
-    # ScaleKit OAuth 2.1 configuration
-    SK_ENV_URL = os.getenv("SK_ENV_URL", "")  # ScaleKit environment URL
-    SK_CLIENT_ID = os.getenv("SK_CLIENT_ID", "")  # ScaleKit client ID
-    SK_CLIENT_SECRET = os.getenv("SK_CLIENT_SECRET", "")  # ScaleKit client secret
+    # Scalekit OAuth 2.1 configuration
+    SCALEKIT_ENVIRONMENT_URL = os.getenv("SCALEKIT_ENVIRONMENT_URL", "")  # Scalekit environment URL
+    SCALEKIT_CLIENT_ID = os.getenv("SCALEKIT_CLIENT_ID", "")  # Scalekit client ID
+    SCALEKIT_CLIENT_SECRET = os.getenv("SCALEKIT_CLIENT_SECRET", "")  # Scalekit client secret
     
     # MCP server configuration
     MCP_SERVER_ID = os.getenv("MCP_SERVER_ID", "")  # Unique MCP server identifier

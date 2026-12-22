@@ -31,7 +31,7 @@ class ScalekitTokenValidator
       token, nil, true,
       algorithms:  ['RS256'],
       jwks:        { keys: fetch_jwks },
-      iss:         ENV.fetch('SK_ENV_URL'),
+      iss:         ENV.fetch('SCALEKIT_ENVIRONMENT_URL'),
       verify_iss:  true,
       verify_aud:  false  # manual check — token aud is an array
     )

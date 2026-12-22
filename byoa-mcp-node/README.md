@@ -48,9 +48,9 @@ Copy these three values:
 
 | Env var | Field in dashboard |
 |---|---|
-| `SK_ENV_URL` | Environment URL |
-| `SK_CLIENT_ID` | Client ID |
-| `SK_CLIENT_SECRET` | Client secrets → copy an existing secret or generate a new one |
+| `SCALEKIT_ENVIRONMENT_URL` | Environment URL |
+| `SCALEKIT_CLIENT_ID` | Client ID |
+| `SCALEKIT_CLIENT_SECRET` | Client secrets → copy an existing secret or generate a new one |
 
 ### 2. Register the MCP server
 
@@ -77,7 +77,7 @@ Still on the **Configuration** tab, scroll down to **Advanced Configuration** an
 - Toggle **Use your own authentication service** → **Enabled**
 - Set **Login Endpoint URL** to: `http://localhost:3002/login`
   _(Scalekit will redirect users here with `login_request_id` and `state` query params)_
-- Copy the **Connection ID** (starts with `conn_`) — this is your `SK_CONNECTION_ID`
+- Copy the **Connection ID** (starts with `conn_`) — this is your `SCALEKIT_CONNECTION_ID`
 
 ### 5. Configure environment variables
 
@@ -89,10 +89,10 @@ Fill in `.env`:
 
 ```env
 PORT=3002
-SK_ENV_URL=https://your-env.scalekit.cloud
-SK_CLIENT_ID=skc_xxx
-SK_CLIENT_SECRET=sks_xxx
-SK_CONNECTION_ID=conn_xxx
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.cloud
+SCALEKIT_CLIENT_ID=skc_xxx
+SCALEKIT_CLIENT_SECRET=sks_xxx
+SCALEKIT_CONNECTION_ID=conn_xxx
 MCP_SERVER_ID=res_xxx
 PROTECTED_RESOURCE_METADATA='{"resource":"http://localhost:3002",...}'
 EXPECTED_AUDIENCE=http://localhost:3002

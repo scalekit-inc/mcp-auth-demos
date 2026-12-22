@@ -23,8 +23,8 @@
   "vars": {
     "PROTECTED_RESOURCE_METADATA": "your-protected-resource-metadata-json",
     "EXPECTED_AUDIENCE": "your-mcp-server-url-as-registered-in-scalekit-dashboard", // https://raspy-base-123.user-name.workers.dev/mcp
-    "SK_ENV_URL": "your-scalekit-environment",
-    "SK_CLIENT_ID": "your-scalekit-client-id" // skc_123
-    // SK_CLIENT_SECRET should not be hardcoded here. it should be uploaded using `wrangler secret put SK_CLIENT_SECRET`
+    "SCALEKIT_ENVIRONMENT_URL": "your-scalekit-environment",
+    "SCALEKIT_CLIENT_ID": "your-scalekit-client-id" // skc_123
+    // SCALEKIT_CLIENT_SECRET should not be hardcoded here. it should be uploaded using `wrangler secret put SCALEKIT_CLIENT_SECRET`
   }
 }

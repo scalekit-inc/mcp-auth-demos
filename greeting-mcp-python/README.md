@@ -1,10 +1,10 @@
-# Python MCP Server with ScaleKit Authentication
+# Python MCP Server with Scalekit Authentication
 
-A production-ready Python-based Model Context Protocol (MCP) server with ScaleKit OAuth 2.1 authentication integration.
+A production-ready Python-based Model Context Protocol (MCP) server with Scalekit OAuth 2.1 authentication integration.
 
 ## Features
 
-- **ScaleKit OAuth 2.1**: Secure authentication with scope-based authorization
+- **Scalekit OAuth 2.1**: Secure authentication with scope-based authorization
 - **Modular Architecture**: Clean separation of concerns (config, auth, tools, transport)
 - **FastAPI Backend**: Modern async Python web framework
 - **Comprehensive Logging**: Structured logging for debugging and monitoring
@@ -34,13 +34,13 @@ chmod +x setup.sh
 3. **Configure Environment**:
    ```bash
    cp env.example .env
-   # Edit .env with your ScaleKit credentials and server settings
+   # Edit .env with your Scalekit credentials and server settings
    ```
 
    - `PORT`: (optional) The port the server will listen on. Defaults to 3003.
-   - `SK_ENV_URL`: Your ScaleKit environment URL (required).
-   - `SK_CLIENT_ID`: Your ScaleKit client ID (required).
-   - `SK_CLIENT_SECRET`: Your ScaleKit client secret (required).
+   - `SCALEKIT_ENVIRONMENT_URL`: Your Scalekit environment URL (required).
+   - `SCALEKIT_CLIENT_ID`: Your Scalekit client ID (required).
+   - `SCALEKIT_CLIENT_SECRET`: Your Scalekit client secret (required).
    - `MCP_SERVER_ID`: Unique MCP server identifier (required).
    - `PROTECTED_RESOURCE_METADATA`: Minified JSON string for OAuth protected resource metadata (required; copy from Scalekit dashboard and remove all whitespace).
    - `EXPECTED_AUDIENCE`: The MCP server URL as registered in the Scalekit dashboard (required; e.g., `http://localhost:3003/`).
@@ -63,7 +63,7 @@ chmod +x setup.sh
 
 ## Authentication
 
-The server implements ScaleKit OAuth 2.1 authentication:
+The server implements Scalekit OAuth 2.1 authentication:
 
 - **Bearer Token Validation**: All MCP requests require valid Bearer tokens
 - **Scope-Based Access**: Each tool requires specific OAuth scopes
@@ -83,9 +83,9 @@ The server implements ScaleKit OAuth 2.1 authentication:
 
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
-| `SK_ENV_URL` | ScaleKit environment URL | - | Yes |
-| `SK_CLIENT_ID` | ScaleKit client ID | - | Yes |
-| `SK_CLIENT_SECRET` | ScaleKit client secret | - | Yes |
+| `SCALEKIT_ENVIRONMENT_URL` | Scalekit environment URL | - | Yes |
+| `SCALEKIT_CLIENT_ID` | Scalekit client ID | - | Yes |
+| `SCALEKIT_CLIENT_SECRET` | Scalekit client secret | - | Yes |
 | `MCP_SERVER_ID` | Unique MCP server identifier | - | Yes |
 | `PORT` | Server port | `3003` | No |
 | `LOG_LEVEL` | Logging level | `info` | No |
